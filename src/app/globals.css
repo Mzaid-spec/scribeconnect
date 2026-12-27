@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --paper: #ffffff;
+  --ink: #0f1538;
+  --muted: #4b5275;
+  --line: #d3d8ee;
+  --control: #6d7598;
+  --pen: #2338c9;
+  --on-pen: #ffffff;
+  --good: #08603c;
+  --bad: #a8122d;
+  --shade: 9%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b1030;
+    --paper: #141a42;
+    --ink: #f3f5ff;
+    --muted: #bcc3e6;
+    --line: #333c74;
+    --control: #8b95c6;
+    --pen: #b0bbff;
+    --on-pen: #0b1030;
+    --good: #84e3b5;
+    --bad: #ffabb8;
+    --shade: 16%;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-pen: var(--pen);
+  --color-on-pen: var(--on-pen);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-atkinson);
+}
+
+/* Brand colours are the same in light and dark mode. */
+@theme {
+  --color-cobalt: #2338c9;
+  --color-mark: #ffd23f;
+  --color-on-mark: #0f1538;
+}
+
+@layer base {
+  html { font-size: 106.25%; overflow-x: clip; }
+  body { background: var(--page); color: var(--ink); line-height: 1.55; }
+  h1, h2, h3 { font-weight: 800; line-height: 1.12; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 1.4rem + 2.2vw, 2.9rem); letter-spacing: -0.02em; }
+  h2 { font-size: 1.45rem; letter-spacing: -0.01em; }
+  h3 { font-size: 1.15rem; }
+  p, dd, li { overflow-wrap: anywhere; }
+  button, summary { cursor: pointer; }
+  button:disabled { cursor: progress; }
+  :focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+}
+
+@layer components {
+  /* Full-width colour field that breaks out of the centred page column. */
+  .band {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: max(1rem, calc(50vw - 32.5rem));
+    padding-block: clamp(1.75rem, 4vw, 3rem);
+    background: var(--color-cobalt); color: #ffffff;
+  }
+  .band :focus-visible, .band-mark :focus-visible { outline-color: currentColor; }
+  @media (min-width: 40rem) {
+    .band { padding-inline: max(1.5rem, calc(50vw - 32.5rem)); }
+  }
+  .band-top { margin-top: -2rem; }
+  .band-mark { background: var(--color-mark); color: var(--color-on-mark); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.55rem 1.3rem; border-radius: 0.8rem;
+    border: 2px solid var(--pen); font-weight: 700; text-align: center;
+    transition: transform 0.12s ease, filter 0.12s ease, background-color 0.12s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-main { background: var(--pen); color: var(--on-pen); }
+  .btn-main:hover, .btn-mark:hover { filter: brightness(1.08); }
+  .btn-mark { background: var(--color-mark); color: var(--color-on-mark); border-color: var(--color-mark); }
+  .btn-ghost { background: transparent; color: #ffffff; border-color: #ffffff; }
+  .btn-ghost:hover { background: rgb(255 255 255 / 0.14); }
+  .btn-quiet { background: transparent; color: var(--pen); }
+  .btn-quiet:hover { background: color-mix(in srgb, var(--pen) var(--shade), transparent); }
+  .btn-bad { background: transparent; color: var(--bad); border-color: var(--bad); }
+  .btn-bad:hover { background: color-mix(in srgb, var(--bad) var(--shade), transparent); }
+  .btn:disabled { opacity: 0.65; }
+
+  .panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: 1.1rem; padding: 1.25rem; }
+  .note {
+    border-radius: 0.8rem; padding: 0.65rem 0.9rem;
+    background: color-mix(in srgb, var(--color-mark) 32%, var(--paper));
+  }
+  @media (prefers-color-scheme: dark) {
+    .note { background: color-mix(in srgb, var(--color-mark) 20%, var(--paper)); }
+  }
+  .note-bad { background: color-mix(in srgb, var(--bad) var(--shade), var(--paper)); }
+  .input {
+    width: 100%; min-height: 3rem; padding: 0.55rem 0.85rem; border-radius: 0.7rem;
+    border: 1.5px solid var(--control); background: var(--paper); color: var(--ink);
+  }
+  .input[aria-invalid="true"] { border-color: var(--bad); border-width: 2px; }
+  .link { color: var(--pen); text-decoration: underline; text-underline-offset: 0.2em; font-weight: 700; }
+}
+
+/* Small movements, only for people who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .write-1, .write-2 { animation: write 1.1s ease-out both; }
+  .write-1 { animation-delay: 0.5s; }
+  .write-2 { animation-delay: 1.6s; }
+  .toast { animation: rise 0.25s ease-out; }
+  @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes rise { from { transform: translateY(1rem); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
